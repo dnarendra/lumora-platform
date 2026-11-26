@@ -1,0 +1,25 @@
+services:
+  mongodb:
+    image: mongo:8
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: lumora
+    volumes:
+      - mongo_data:/data/db
+    networks: [private]
+    # Do not publish MongoDB port to the public host.
+  api:
+    build: ../apps/api
+    restart: unless-stopped
+    env_file: ../apps/api/.env
+    depends_on: [mongodb]
+    networks: [private, edge]
+    ports: ["127.0.0.1:4000:4000"]
+volumes:
+  mongo_data:
+networks:
+  private:
+    internal: true
+  edge: {}

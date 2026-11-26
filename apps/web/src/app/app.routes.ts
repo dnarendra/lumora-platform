@@ -1,0 +1,31 @@
+import { Routes } from '@angular/router';
+
+import { InfoPage } from './pages/info.page';
+import { AuthPage } from './pages/auth.page';
+import { authGuard, adminGuard } from './core/auth.guard';
+import { ProductPage } from './pages/product/product';
+import { Layout } from 'src/app/utilities/layout/layout';
+import { PageNotFoundPage } from './pages/pagenotfound';
+
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'pages' },
+  { path: 'pages', component: Layout, children: [
+      { path: '', pathMatch: "full", redirectTo: 'home' },
+      { path: 'home', loadComponent: () => import('./pages/homepage/homepage').then(m => m.Homepage), data: { title: 'LUMORA', intro: 'Engineered for everyday brilliance.', body: 'Discover lighting designed to shape spaces, elevate experiences and bring clarity to every corner.' } },
+      { path: 'products',  loadComponent: () => import('./pages/product/product').then(m => m.ProductPage), data: { title: 'Product collections', intro: 'Find the right light for your space.', body: 'Indoor · Outdoor · Decorative · Commercial · Smart · Industrial' } },
+       { path: 'products:id', loadComponent: () => import('./pages/product/product').then(m => m.ProductPage), data: { title: 'Product collections', intro: 'Find the right light for your space.', body: 'Indoor · Outdoor · Decorative · Commercial · Smart · Industrial' } }
+    ]
+  },
+  // { path: 'about', component: InfoPage, data: { title: 'About LUMORA', intro: 'Thoughtful lighting. Brighter spaces.', body: 'LUMORA brings together considered design, practical performance and a curiosity for what comes next.' } },
+  // { path: 'products', component: InfoPage, data: { title: 'Lighting collections', intro: 'Find the right light for your space.', body: 'Indoor · Outdoor · Decorative · Commercial · Smart · Industrial' } },
+  // { path: 'solutions', component: InfoPage, data: { title: 'Lighting solutions', intro: 'One lighting partner. Many possibilities.', body: 'Residential · Office · Retail · Industrial · Outdoor · Smart spaces' } },
+  // { path: 'projects', component: InfoPage, data: { title: 'Projects', intro: 'Spaces transformed through light.', body: 'Project portfolio content can be managed through the future admin workspace.' } },
+  // { path: 'contact', component: InfoPage, data: { title: 'Contact LUMORA', intro: 'Let’s make something brighter.', body: 'Connect the enquiry form to the LUMORA API to receive customer and project enquiries.' } },
+  // { path: 'login', component: AuthPage, data: { mode: 'login' } },
+  // { path: 'register', component: AuthPage, data: { mode: 'register' } },
+  // { path: 'forgot-password', component: AuthPage, data: { mode: 'forgot' } },
+  // { path: 'reset-password', component: AuthPage, data: { mode: 'reset' } },
+  // { path: 'account', component: InfoPage, canActivate: [authGuard], data: { title: 'My account', intro: 'Your LUMORA account', body: 'Your account session is protected by server-managed cookies.' } },
+  // { path: 'admin', component: InfoPage, canActivate: [adminGuard], data: { title: 'LUMORA administration', intro: 'Manage the lighting catalogue and enquiries.', body: 'Admin-only route. Add inventory, user management and audit-log screens here.' } },
+  { path: '**', loadComponent: () => import('./pages/pagenotfound').then(m => m.PageNotFoundPage), data: { title: 'Page not found', intro: '404', body: 'The page you are looking for does not exist. Please check the URL or return to the home page.' } }
+];

@@ -1,0 +1,116 @@
+<main>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content"><span class="eyebrow">LED Lighting Solutions</span>
+                <h1>Illuminating a<br>Brighter Tomorrow</h1>
+                <p>Smart. Efficient. Sustainable. Discover LUMORA’s innovative LED lighting for every space.</p>
+                <div class="hero-actions"><a class="btn"  [routerLink]="['/pages/products']" routerLinkActive="router-link-active" >Explore Products&nbsp; →</a><a
+                        class="btn-outline"  [routerLink]="['/pages/solutions']" routerLinkActive="router-link-active" >Explore Solutions&nbsp; ↗</a></div>
+                <div class="trust-row"><span><b>♧</b> Energy Efficient</span><span><b>◇</b> Long
+                        Life</span><span><b>☼</b> Superior Brightness</span><span><b>◎</b> Eco Friendly</span></div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div><span class="eyebrow">Find the right light</span>
+                    <h2>Lighting for every application</h2>
+                </div>
+                <p>From everyday essentials to architectural accents, explore a considered range of LED products
+                    built around performance and design.</p>
+            </div>
+            <div class="category-grid">
+                <a class="category-card" [routerLink]="['/pages/products']" [queryParams]="{category:'LED Bulbs'}" routerLinkActive="router-link-active" ><img src="./assets/images/bulb.webp"
+                        alt="LED bulb">
+                    <div class="category-copy">
+                        <h3>LED Bulbs & Tubes</h3><span class="circle-arrow">↗</span>
+                    </div>
+                </a>
+                <a class="category-card"  [routerLink]="['/pages/products']" [queryParams]="{category:'LED Panels'}" ><img src="./assets/images/panel.webp"
+                        alt="LED panel">
+                    <div class="category-copy">
+                        <h3>Panels & Downlights</h3><span class="circle-arrow">↗</span>
+                    </div>
+                </a>
+                <a class="category-card" [routerLink]="['/pages/products']" routerLinkActive="router-link-active" [queryParams]="{category:'Flood Lights'}" ><img src="./assets/images/floodlight.webp"
+                        alt="LED floodlight">
+                    <div class="category-copy">
+                        <h3>Flood & Street Lights</h3><span class="circle-arrow">↗</span>
+                    </div>
+                </a>
+                <a class="category-card" href="products.html?category=Decorative%20Lighting" [routerLink]="['/pages/products']" routerLinkActive="router-link-active" [queryParams]="{category:'Decorative Lighting'}" ><img
+                        src="./assets/images/decorative.webp" alt="Decorative lighting">
+                    <div class="category-copy">
+                        <h3>Decorative Lighting</h3><span class="circle-arrow">↗</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="benefits">
+        <div class="container benefit-grid">
+            <div class="benefit"><span class="benefit-icon">ϟ</span>
+                <div><strong>Up to 80%</strong><small>Potential energy savings*</small></div>
+            </div>
+            <div class="benefit"><span class="benefit-icon">◷</span>
+                <div><strong>50,000+ Hours</strong><small>Long-life product options</small></div>
+            </div>
+            <div class="benefit"><span class="benefit-icon">♢</span>
+                <div><strong>Reliable Performance</strong><small>Designed for consistency</small></div>
+            </div>
+            <div class="benefit"><span class="benefit-icon">✧</span>
+                <div><strong>Premium Quality</strong><small>Thoughtful engineering</small></div>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="about">
+        <div class="container">
+            <div class="eco-banner">
+                <div><span class="eyebrow" style="color:#c7ed82">A brighter, greener future</span>
+                    <h2>Go Green with LUMORA</h2>
+                    <p>Energy saving. A greener planet.</p><a class="btn"  [routerLink]="['/pages/solutions']" routerLinkActive="router-link-active" >Discover our approach
+                        →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="solutions">
+        <div class="container">
+            <div class="section-head">
+                <div><span class="eyebrow">Selected range</span>
+                    <h2>Featured products</h2>
+                </div><a class="btn-light"  [routerLink]="['/pages/products']" routerLinkActive="router-link-active" >View all products&nbsp; →</a>
+            </div>
+            <div class="product-grid" id="featured-products">
+                @for(product of productList();let i=$index; track i) {
+                    <article class="product-card">
+                        <div class="product-image"><img [src]="product.image" [attr.alt]="product.name" loading="lazy"></div>
+                        <div class="product-info">
+                            <h3>{{product.name}}</h3>
+                            <div class="product-meta">{{product.watts}}W&nbsp; | &nbsp;{{product.cct}}</div>
+                            <div class="card-actions">
+                                <button class="btn-light" [attr.data-detail]="product.id">View Details</button>
+                                <button class="btn btn-sm" [attr.data-enquire]="product.id">Enquire →</button>
+                            </div>
+                        </div>
+                    </article>
+                } @empty {
+                    <div class="empty-state">
+                        <h3>No matching products found</h3>
+                        <p>Try clearing one or more filters.</p><button class="btn" id="clear-filters">Clear filters</button>
+                    </div>
+                }
+                
+            </div>
+        </div>
+    </section>
+    <section class="container">
+        <div class="cta-band">
+            <div>
+                <h2>Have a lighting project in mind?</h2>
+                <p>Talk to our team about the right solution for your space and application.</p>
+            </div><a class="btn"  [routerLink]="['/pages/contactUs']" routerLinkActive="router-link-active" >Talk to an expert&nbsp; →</a>
+        </div>
+    </section>
+</main>

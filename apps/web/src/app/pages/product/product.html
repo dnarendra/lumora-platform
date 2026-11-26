@@ -1,0 +1,78 @@
+<main>
+    <section class="catalog-hero">
+        <div class="container">
+            <div class="breadcrumb" style="color:#cbd5e1"><a href="index.html" [routerLink]="['/pages/home']" routerLinkActive="router-link-active"  style="color:white">Home</a>
+                &nbsp;/&nbsp; Products</div><span class="eyebrow">The LUMORA collection</span>
+            <h1>Lighting Solutions for <span>Every Space</span></h1>
+            <p>Explore our comprehensive range of LED lighting solutions designed for performance, efficiency and
+                style.</p>
+        </div>
+    </section>
+    <div class="container catalog-layout">
+        <aside class="filters">
+            <h3>Refine your search</h3>
+            <div class="filter-group">
+                <h4>Categories</h4>
+                <div id="category-filters"></div>
+            </div>
+            <div class="filter-group">
+                <h4>Application</h4>
+                <div id="application-filters"></div>
+            </div>
+            <div class="filter-group">
+                <h4>Wattage</h4>
+                <div id="watt-filters"></div>
+            </div>
+            <div class="filter-group">
+                <h4>Colour temperature</h4>
+                <div id="cct-filters"></div>
+            </div>
+            <p style="font-size:11px;color:#94a3b8;line-height:1.5">Specifications shown are illustrative catalogue
+                data and should be confirmed against the final product datasheet.</p>
+        </aside>
+        <section>
+            <div class="catalog-toolbar">
+                <div class="search-box"><span style="font-size: 30px;
+    vertical-align: middle;line-height: 19px;cursor: pointer;">⌕</span><input id="product-search" type="search"
+                        placeholder="Search products or categories..." aria-label="Search products"></div>
+                <div class="toolbar-right"><span class="result-count" id="result-count"></span><select
+                        id="sort-products" aria-label="Sort products">
+                        <option value="featured">Featured</option>
+                        <option value="name">Name A–Z</option>
+                        <option value="watt-low">Wattage: low to high</option>
+                        <option value="watt-high">Wattage: high to low</option>
+                    </select></div>
+            </div>
+            <div class="product-grid catalog-grid" id="catalog-products">
+
+                @for(product of productList(); let i=$index; track i){
+                <article class="product-card">
+                    <div class="product-image"><img [src]="product.image" [attr.alt]="product.name" loading="lazy"></div>
+                    <div class="product-info">
+                        <h3>{{product.name}}</h3>
+                        <div class="product-meta">{{product.watts}}W&nbsp; | &nbsp;{{product.cct}}</div>
+                        <div class="card-actions">
+                            <button class="btn-light" [attr.data-detail]="product.id">View Details</button>
+                            <button class="btn btn-sm" [attr.data-enquire]="product.id">Enquire →</button>
+                        </div>
+                    </div>
+                </article>
+                } @empty {
+                    <div class="empty-state">
+                        <h3>No matching products found</h3>
+                        <p>Try clearing one or more filters.</p><button class="btn" id="clear-filters">Clear filters</button>
+                    </div>
+                }
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </section>
+    </div>
+    <section class="container">
+        <div class="cta-band">
+            <div>
+                <h2>Need a custom lighting solution?</h2>
+                <p>Share your project requirements and our team can help identify the right product mix.</p>
+            </div><a class="btn" href="#contact">Contact our team&nbsp; →</a>
+        </div>
+    </section>
+</main>
