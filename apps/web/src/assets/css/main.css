@@ -21,6 +21,12 @@ html {
     scroll-behavior: smooth
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto
+    }
+}
+
 body {
     margin: 0;
     background: var(--paper);
@@ -219,7 +225,7 @@ textarea {
 .btn-outline {
     border: 1px solid #ffffff88;
     background: #ffffff0c;
-    color: white;
+    color: #ffffff;
     border-radius: 999px;
     padding: 12px 20px;
     font-weight: 700
@@ -294,6 +300,12 @@ textarea {
     inset: 0;
     object-fit: cover;
     transition: transform .45s
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .category-card img {
+        transition: none
+    }
 }
 
 .category-card:after {

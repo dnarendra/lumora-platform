@@ -1,13 +1,14 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { environment } from 'src/environments/environment';
 
-const API = 'http://localhost:4000/api';
+const API = environment.apiUrl;
 export interface User { id: string; name: string; email: string; role: 'customer'|'dealer'|'admin'; }
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
   readonly user = signal<User|null>(null);
   private csrfToken = '';
 
