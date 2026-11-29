@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import {  Router } from 'express';
 import { z } from 'zod';
 import { Product } from '../models/Product.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
@@ -9,8 +9,9 @@ const productInput = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/).max(180),
   sku: z.string().regex(/^[A-Za-z0-9_-]+$/).max(50),
   category: z.enum(['indoor','outdoor','decorative','commercial','smart','industrial']),
-  summary: z.string().min(5).max(500),
+  summary: z.string().max(500).optional(),
   description: z.string().max(5000).optional(),
+  application:z.string().max(500).optional(),
   specifications: z.object({
     wattage: z.string().max(40).optional(),
     lumens: z.string().max(40).optional(),
@@ -34,11 +35,12 @@ productsRouter.get('/', async (req, res, next) => {
       Product.find(filter).select('-__v').sort({ createdAt: -1 }).skip((page-1)*limit).limit(limit).lean(),
       Product.countDocuments(filter)
     ]);
-    res.json({ items, page, limit, total });
+    const result =await Product.find({})
+    res.json({ items:result, page, limit, total });
   } catch (e) { next(e); }
 });
 
-productsRouter.post('/', requireAuth, requireRole('admin'), async (req, res, next) => {
+productsRouter.post('/',requireAuth,requireRole('admin'), async (req, res, next) => {
   try { const data = productInput.parse(req.body); const product = await Product.create(data); res.status(201).json({ product }); }
   catch (e) { next(e); }
 });

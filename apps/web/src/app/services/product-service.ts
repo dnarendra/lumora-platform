@@ -1,12 +1,12 @@
 import {
   HttpClient,
   HttpErrorResponse,
-  HttpHeaders,
+  HttpHeaders
 } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
-import { catchError, map, throwError } from "rxjs";
+import { catchError, map,  throwError } from "rxjs";
 import { environment } from "src/environments/environment";
-import { Product } from "../interface";
+import { ProductList } from "../interface";
 
 @Service()
 export class ProductService {
@@ -17,13 +17,51 @@ export class ProductService {
     const httpHeaders = new HttpHeaders();
     httpHeaders.append("Content-Type", "application/json");
     return this.httpClient
-      .get<Product[]>(`${this.apiUrl}/products`, { headers: httpHeaders })
+      .get<ProductList>(`${this.apiUrl}/products`, { headers: httpHeaders })
       .pipe(
         map((response) => response),
         catchError((err) => this.handleError(err)),
       );
   }
-
+  getAllCategories() {
+    const httpHeaders = new HttpHeaders();
+    httpHeaders.append("Content-Type", "application/json");
+    return this.httpClient
+      .get(`${this.apiUrl}/categories`, { headers: httpHeaders })
+      .pipe(
+        map((response) => response),
+        catchError(this.handleError),
+      );
+  }
+  getWattageList() {
+    const httpHeaders = new HttpHeaders();
+    httpHeaders.append("Content-Type", "application/json");
+    return this.httpClient
+      .get(`${this.apiUrl}/wattage`, { headers: httpHeaders })
+      .pipe(
+        map((response) => response),
+        catchError(this.handleError),
+      );
+  }
+  getColorTemperatureList() {
+    const httpHeaders = new HttpHeaders();
+    httpHeaders.append("Content-Type", "application/json");
+    return this.httpClient
+      .get(`${this.apiUrl}/colorTemperature`, { headers: httpHeaders })
+      .pipe(
+        map((response) => response),
+        catchError(this.handleError),
+      );
+  }
+  getApplications() {
+    const httpHeaders = new HttpHeaders();
+    httpHeaders.append("Content-Type", "application/json");
+    return this.httpClient.get(`${this.apiUrl}/applications`,{headers:httpHeaders})
+      .pipe(
+        map(response=>response),
+        catchError(this.handleError)
+      )
+  }
   private handleError(error: Error) {
     if (error instanceof HttpErrorResponse) {
       if (error.status === 401) {

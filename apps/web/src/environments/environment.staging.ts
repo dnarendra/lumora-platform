@@ -1,4 +1,4 @@
 export const environment = {
-  apiUrl: 'http://api.lumora.com/v1',
+  apiUrl: 'http://staging.lumora.com/api',
   production: false,
 };

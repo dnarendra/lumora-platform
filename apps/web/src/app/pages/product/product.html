@@ -13,19 +13,37 @@
             <h3>Refine your search</h3>
             <div class="filter-group">
                 <h4>Categories</h4>
-                <div id="category-filters"></div>
+                <div id="category-filters">
+                    <label class="filter-option"><input type="radio" name="category"  (change)="onCategoryChange($event)">All Products</label>
+                    @for(category of categoriesList();let i=$index;track i) {
+                       
+                        <label class="filter-option"><input type="radio" name="category" value="{{category.name}}" (change)="onCategoryChange($event)" >{{category.name | titlecase}}</label>
+                    } 
+                </div>
             </div>
             <div class="filter-group">
                 <h4>Application</h4>
-                <div id="application-filters"></div>
+                <div id="application-filters">
+                    @for(application of applicationsList();let i=$index;track i){
+                        <label class="filter-option"><input type="checkbox" [value]="application.name">{{application.name | titlecase}}</label>
+                    }
+                </div>
             </div>
             <div class="filter-group">
                 <h4>Wattage</h4>
-                <div id="watt-filters"></div>
+                <div id="watt-filters">
+                    @for(wattage of wattageList();let i=$index; track i){
+                        <label class="filter-option"><input type="checkbox" >{{wattage.name}}</label>
+                    }
+                </div>
             </div>
             <div class="filter-group">
                 <h4>Colour temperature</h4>
-                <div id="cct-filters"></div>
+                <div id="cct-filters">
+                    @for(ct of colorTemperatureList();let i=$index; track i){
+                        <label class="filter-option"><input type="checkbox" [value]="ct.name">{{ct.name | uppercase}}</label>
+                    }
+                </div>
             </div>
             <p style="font-size:11px;color:#94a3b8;line-height:1.5">Specifications shown are illustrative catalogue
                 data and should be confirmed against the final product datasheet.</p>
@@ -44,13 +62,12 @@
                     </select></div>
             </div>
             <div class="product-grid catalog-grid" id="catalog-products">
-
                 @for(product of productList(); let i=$index; track i){
                 <article class="product-card">
                     <div class="product-image"><img [src]="product.image" [attr.alt]="product.name" loading="lazy"></div>
                     <div class="product-info">
                         <h3>{{product.name}}</h3>
-                        <div class="product-meta">{{product.watts}}W&nbsp; | &nbsp;{{product.cct}}</div>
+                        <div class="product-meta">{{product.specifications?.wattage}}W&nbsp; | &nbsp;{{product.specifications?.colorTemperature}}</div>
                         <div class="card-actions">
                             <button class="btn-light" [attr.data-detail]="product.id">View Details</button>
                             <button class="btn btn-sm" [attr.data-enquire]="product.id">Enquire →</button>

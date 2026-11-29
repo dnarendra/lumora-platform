@@ -13,10 +13,10 @@ export class Header {
   private readonly router= inject(Router);
 
   constructor() { 
-    this.router.events.subscribe((event) => {
-      // Handle route change events here
-      console.log('Route changed:', event);
-    });
+    // this.router.events.subscribe((event) => {
+    //   // Handle route change events here
+    //   console.log('Route changed:', event);
+    // });
   }
 
 }

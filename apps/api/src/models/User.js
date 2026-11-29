@@ -91,7 +91,6 @@ const roleSchema = new mongoose.Schema(
   { timestamps: true, versionKey: false },
 );
 userSchema.index({ email: 1 }, { unique: true });
-roleSchema.index({ name: 1 },{unique:true})
 export const User = mongoose.model("User", userSchema);
 export const Role = mongoose.model("Role",roleSchema);
 export const Permission=mongoose.model("Permission",permissionSchema)

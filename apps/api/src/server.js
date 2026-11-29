@@ -3,7 +3,7 @@ import { connectDatabase } from './config/db.js';
 import { env } from './config/env.js';
 
 await connectDatabase();
-const server = app.listen(env.PORT, () => console.info(`LUMORA API listening on ${env.WEB_ORIGIN || 'http://localhost:'+env.PORT} in ${env.NODE_ENV} mode`));
+const server = app.listen(env.PORT, () => console.info(`LUMORA API listening on port ${env.PORT} in ${env.NODE_ENV} mode`));
 
 function shutdown(signal) {
   console.info(`${signal}: shutting down`);

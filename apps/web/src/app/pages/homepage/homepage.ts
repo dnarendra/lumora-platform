@@ -1,7 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink, RouterModule } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { Product } from 'src/app/interface';
+import { ProductService } from 'src/app/services/product-service';
+
 
 @Component({
   imports: [RouterLink, RouterModule, CommonModule],
@@ -12,7 +15,10 @@ import { Product } from 'src/app/interface';
 })
 export class Homepage {
   readonly productList = signal<Product[]>([]);
-  readonly pageText: Record<string, string> = {};
+  readonly productService=inject(ProductService);
+  readonly destroyRef=inject(DestroyRef);
+  readonly subsciption:Subscription[]=[];
+
   categories = [
     {
       no: "01",
@@ -47,17 +53,26 @@ export class Homepage {
   ];
   constructor() {
     this.loadProducts();
+    this.destroyRef.onDestroy(()=>{
+      this.subsciption.forEach((s)=>{
+        s.unsubscribe();
+      });
+    });
   }
-  loadConstants() {
-    const result = fetch("../assets/json/pageText.json")
-      .then((response) => response.json())
-      .catch((err) => console.log(err));
-    console.log(result);
-    // for (const key in result['home']) {
-    //   this.pageText[key] = helpers.PageText[key as keyof typeof helpers.PageText];
-    // }
+  
+  loadProducts() {
+    const productSub=this.productService.getAllListProducts().subscribe({
+      next:(response)=>{
+        const product=response['items'];
+        this.productList.set(product);
+        console.log(this.productList())
+      },
+      error:(err)=>{
+        console.log(err);
+      }
+    })
+    this.subsciption.push(productSub);
   }
-  loadProducts() {}
 }
 function loadScript(url: string, onLoad: () => void): void {
   if (typeof document === 'undefined') return;

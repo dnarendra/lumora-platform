@@ -14,11 +14,11 @@ export const authRouter = Router();
 
 const registerSchema = z.object({
   name: z.string().trim().min(2).max(100),
-  email: z.string().trim().email().max(254).transform(v => v.toLowerCase()),
+  email: z.email().trim().max(254).transform(v => v.toLowerCase()),
   password: z.string().min(12).max(128)
 });
 const loginSchema = z.object({
-  email: z.string().email().max(254).transform(v => v.toLowerCase()),
+  email: z.email().max(254).transform(v => v.toLowerCase()),
   password: z.string().min(1).max(128)
 });
 const resetSchema = z.object({
@@ -113,7 +113,7 @@ authRouter.get('/me', requireAuth, (req, res) => {
 
 authRouter.post('/forgot-password', authLimiter, requireCsrf, async (req, res, next) => {
   try {
-    const email = z.string().email().parse(req.body.email).toLowerCase();
+    const email = z.email().trim().parse(req.body.email).toLowerCase();
     const user = await User.findOne({ email }).select('+passwordResetHash +passwordResetExpiresAt');
     if (user) {
       const token = randomToken(32);
@@ -145,7 +145,7 @@ authRouter.post('/reset-password', authLimiter, requireCsrf, async (req, res, ne
     res.json({ message: 'Password updated. Please sign in again.' });
   } catch (e) { next(e); }
 });
-authRouter.post('/role/create',requireAuth,requireRole('admin'),async(_req,res,next)=>{
+authRouter.post('/roles',requireAuth,requireRole('admin'),async (_req,res,next)=>{
   try {
       const data= roleSchema.parse(req.body);
       const role= await Role.findOne({name:data.name});
@@ -163,7 +163,7 @@ authRouter.post('/role/create',requireAuth,requireRole('admin'),async(_req,res,n
   } catch(e) { next(e); }
 });
 authRouter.post(
-  "/permissions/create",
+  "/permissions",
   requireAuth,
   requireRole("admin"),
   async (_req, res, next) => {
