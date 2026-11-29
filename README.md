@@ -51,6 +51,14 @@ API:
 - `POST /api/products` (admin)
 - `POST /api/enquiries`
 - `GET /api/enquiries` (admin)
+- `GET /api/categories`
+- `POST /api/categories` (admin)
+- `GET /api/applications`
+- `POST /api/applications` (admin)
+- `GET /api/wattage`
+- `POST /api/wattage` (admin)
+- `GET /api/colorTemperature`
+- `POST /api/colorTemperature` (admin)
 
 ## Before production
 Read `docs/SECURITY.md`. This repository is a development scaffold. It is not production-ready or penetration-tested. In particular, configure email delivery, token rotation/reuse detection, MFA/passkeys for privileged users, Redis-backed rate limits, durable audit logging, CI security scanning, TLS, backups and deployment secrets. Create the first admin using a controlled one-time provisioning script; never expose public admin registration.
