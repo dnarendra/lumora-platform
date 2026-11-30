@@ -21,19 +21,19 @@
                     built around performance and design.</p>
             </div>
             <div class="category-grid">
-                <a class="category-card" [routerLink]="['/pages/products']" [queryParams]="{category:'LED Bulbs'}" routerLinkActive="router-link-active" ><img src="./assets/images/bulb.webp"
+                <a class="category-card" [routerLink]="['/pages/products']" [queryParams]="{category:'LED Bulbs'}" routerLinkActive="router-link-active" ><img priority src="./assets/images/bulb.webp"
                         alt="LED bulb">
                     <div class="category-copy">
                         <h3>LED Bulbs & Tubes</h3><span class="circle-arrow">↗</span>
                     </div>
                 </a>
-                <a class="category-card"  [routerLink]="['/pages/products']" [queryParams]="{category:'LED Panels'}" ><img src="./assets/images/panel.webp"
+                <a class="category-card"  [routerLink]="['/pages/products']" [queryParams]="{category:'LED Panels'}" ><img priority src="./assets/images/panel.webp"
                         alt="LED panel">
                     <div class="category-copy">
                         <h3>Panels & Downlights</h3><span class="circle-arrow">↗</span>
                     </div>
                 </a>
-                <a class="category-card" [routerLink]="['/pages/products']" routerLinkActive="router-link-active" [queryParams]="{category:'Flood Lights'}" ><img src="./assets/images/floodlight.webp"
+                <a class="category-card" [routerLink]="['/pages/products']" routerLinkActive="router-link-active" [queryParams]="{category:'Flood Lights'}" ><img priority src="./assets/images/floodlight.webp"
                         alt="LED floodlight">
                     <div class="category-copy">
                         <h3>Flood & Street Lights</h3><span class="circle-arrow">↗</span>
@@ -85,7 +85,7 @@
             <div class="product-grid" id="featured-products">
                 @for(product of productList();let i=$index; track i) {
                     <article class="product-card">
-                        <div class="product-image"><img [src]="product.image" [attr.alt]="product.name" loading="lazy"></div>
+                        <div class="product-image"><img priority [src]="product.imageUrl" [attr.alt]="product.name" loading="lazy"></div>
                         <div class="product-info">
                             <h3>{{product.name}}</h3>
                             <div class="product-meta">{{product.watts}}W&nbsp; | &nbsp;{{product.cct}}</div>

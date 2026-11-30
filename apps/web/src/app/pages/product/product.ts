@@ -1,4 +1,4 @@
-import { CommonModule, TitleCasePipe, UpperCasePipe } from "@angular/common";
+import { CommonModule, NgOptimizedImage, TitleCasePipe, UpperCasePipe } from "@angular/common";
 import { Component, DestroyRef, inject, signal } from "@angular/core";
 import { RouterLink, RouterModule } from "@angular/router";
 import { forkJoin, Subscription } from "rxjs";
@@ -17,7 +17,7 @@ import { ProductService } from "src/app/services/product-service";
     RouterLink,
     RouterModule,
     TitleCasePipe,
-    UpperCasePipe,
+    UpperCasePipe
   ],
   standalone: true,
   selector: "product-page",
@@ -87,6 +87,9 @@ export class ProductPage {
     this.subscription.push(subscription);
   }
   onCategoryChange(event: Event) {
+    console.log(event);
+  }
+  onSelectionChange(event:Event) {
     console.log(event);
   }
 }

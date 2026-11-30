@@ -18,7 +18,7 @@ app.use(express.json({ limit: '32kb', strict: true }));
 app.use(express.urlencoded({ extended: false, limit: '16kb' }));
 app.use(cookieParser());
 //app.use(sanitizeMiddleware);
-app.use(xss());
+//app.use(xss());
 app.use('/api', apiLimiter);
 // app.use('/v1', apiLimiter);
 // app.use('/',apiLimiter);

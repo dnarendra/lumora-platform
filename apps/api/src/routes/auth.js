@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import argon2 from 'argon2';
 import { boolean, z } from 'zod';
-import { Role, User } from '../models/User.js';
+import { Permission, Role, User } from '../models/User.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { requireCsrf, issueCsrf } from '../middleware/csrf.js';
 import { authLimiter } from '../middleware/security.js';
@@ -26,7 +26,7 @@ const resetSchema = z.object({
   password: z.string().min(12).max(128)
 });
 const roleSchema=z.object({
-  name:z.string().min(5).max(20).transform((v)=>v.toLowerCase()),
+  name:z.string().min(4).max(20).transform((v)=>v.toLowerCase()),
   summary:z.string().max(500).optional(),
   description:z.string().max(5000).optional(),
   permissions:z.array().optional(),
@@ -147,7 +147,7 @@ authRouter.post('/reset-password', authLimiter, requireCsrf, async (req, res, ne
 });
 authRouter.post('/roles',requireAuth,requireRole('admin'),async (_req,res,next)=>{
   try {
-      const data= roleSchema.parse(req.body);
+      const data= roleSchema.parse(_req.body);
       const role= await Role.findOne({name:data.name});
       if(role) {
         res.status(400).json({message:"Role already exists."})
@@ -164,22 +164,31 @@ authRouter.post('/roles',requireAuth,requireRole('admin'),async (_req,res,next)=
 });
 authRouter.post(
   "/permissions",
-  requireAuth,
-  requireRole("admin"),
+    requireAuth,
+    requireRole("admin"),
   async (_req, res, next) => {
     try {
-      const data = permissionSchema.parse(req.body);
-      const role = await Role.findOne({ name: data.name });
+      const data = permissionSchema.parse(_req.body);
+      const role = await Permission.findOne({ name: data.name });
       if (role) {
         res.status(400).json({ message: "Permission already exists." });
       }
-      const result = await Role.create({
+      const result = await Permission.create({
         name: data.name,
-        description: data.description ?? ''
+        description: data.description ?? "",
       });
-      res.status(201).json({ message: "Permission create successfully.",item:result });
+      res.status(201)
+        .json({ message: "Permission create successfully.", item: result });
     } catch (e) {
       next(e);
     }
   },
 );
+export async function getRole() {
+   const roles=await Role.find({});
+    if(!roles) {
+      return [];
+    }
+
+   return roles;
+}

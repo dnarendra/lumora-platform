@@ -2,12 +2,14 @@ import helmet from 'helmet';
 import cors from 'cors';
 //import mongoSanitize from 'express-mongo-sanitize';
 import { rateLimit } from 'express-rate-limit';
-import { isProduction } from '../config/env.js';
+import { env, isProduction } from '../config/env.js';
 
 export const crossOrigins={
-  origin:["http://localhost:4200","http://dev.lumora.com","http://staging.lumora.com","https://www.lumora.com"],
+  origin:["http://localhost:4200"],
   default:"http://localhost:4200"
 }
+crossOrigins['origin'].push(env.WEB_ORIGIN);
+
 export const headersList=[
   "Origin","X-Requested-With","Content-Type","Accept","Authorization","x-client-key","x-client-token","x-client-secret",
   "Access-Control-Allow-Origin","X-CSRF-Token"
@@ -54,7 +56,7 @@ export const setHeaders=(_req,res,next)=>{
   const origin=crossOrigins.origin.includes(httpHeadersOrigin)?_req.headers.origin:crossOrigins.default;
   res.setHeaders("Access-Control-Allow-Origin",origin);
   res.setHeaders("Access-Control-Allow-Credentials",true);
-  res.setHeaders("Access-Control-Allow-Headers",headersList.toString());
+  res.setHeaders("Access-Control-Allow-Headers",headersList);
   res.setHeaders("Access-Control-Allow-Methods","GET,POST,PUT,PATCH,DELETE,OPTIONS")
 
   if(res.method ==='OPTIONS' ){

@@ -5,7 +5,7 @@ export interface Product {
     watts?:number;
     cct?:string;
     application?:string;
-    image?:string;
+    imageUrl?:string;
     desc?:string;
     life?:string;
     features?:string;

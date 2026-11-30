@@ -20,6 +20,7 @@ const userSchema = new mongoose.Schema(
     role:[{
        type: mongoose.Schema.Types.ObjectId,
        ref: "Role",
+       default:"Customer"
     }],
     isActive: { type: Boolean, default: true },
     emailVerifiedAt: { type: Date, default: null },
@@ -63,7 +64,7 @@ const roleSchema = new mongoose.Schema(
       required: true,
       unique: true,
       tirm: true,
-      minlength: 5,
+      minlength: 4,
       maxlength: 20,
     },
     summary: {
@@ -80,7 +81,7 @@ const roleSchema = new mongoose.Schema(
       max: 5000,
       default: "",
     },
-    status: { type: Boolean, required: false, default: false },
+    status: { type: Boolean, required: false, default: true },
     isPublished: { type: Boolean, required: false, default: false },
     permissions: [{
       type: mongoose.Schema.Types.ObjectId,

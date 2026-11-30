@@ -54,7 +54,7 @@
     vertical-align: middle;line-height: 19px;cursor: pointer;">⌕</span><input id="product-search" type="search"
                         placeholder="Search products or categories..." aria-label="Search products"></div>
                 <div class="toolbar-right"><span class="result-count" id="result-count"></span><select
-                        id="sort-products" aria-label="Sort products">
+                        id="sort-products" aria-label="Sort products" (change)="onSelectionChange($event)">
                         <option value="featured">Featured</option>
                         <option value="name">Name A–Z</option>
                         <option value="watt-low">Wattage: low to high</option>
@@ -64,7 +64,7 @@
             <div class="product-grid catalog-grid" id="catalog-products">
                 @for(product of productList(); let i=$index; track i){
                 <article class="product-card">
-                    <div class="product-image"><img [src]="product.image" [attr.alt]="product.name" loading="lazy"></div>
+                    <div class="product-image"><img priority [src]="product.imageUrl!" [attr.alt]="product.name" loading="lazy"></div>
                     <div class="product-info">
                         <h3>{{product.name}}</h3>
                         <div class="product-meta">{{product.specifications?.wattage}}W&nbsp; | &nbsp;{{product.specifications?.colorTemperature}}</div>
