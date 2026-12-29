@@ -2,11 +2,11 @@
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "services": {
         "api": {
-            "root": "apps/api",
+            "root": "api",
             "framework": "express"
         },
         "web": {
-            "root": "apps/web",
+            "root": "web",
             "framework": "angular"
         }
     },
