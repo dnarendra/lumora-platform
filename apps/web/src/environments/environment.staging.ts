@@ -1,4 +1,4 @@
 export const environment = {
-  apiUrl: 'http://staging.lumora.com/api',
+  apiUrl: "https://lumora-platform-dbtx.onrender.com/api",
   production: false,
 };

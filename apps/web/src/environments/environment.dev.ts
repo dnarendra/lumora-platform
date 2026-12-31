@@ -1,4 +1,4 @@
 export const environment = {
-  apiUrl: 'http://localhost:4000/api',
+  apiUrl: "https://lumora-platform-dbtx.onrender.com/api",
   production: false,
 };

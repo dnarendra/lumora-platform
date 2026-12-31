@@ -9,14 +9,14 @@ import { PageNotFoundPage } from './pages/pagenotfound';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'pages' },
-  { path:'auth',loadComponent:()=>import('./auth/auth').then((m)=>m.Auth),children:[
-      { path:'', redirectTo:'login', pathMatch:'full'},
-      { path: 'login', loadComponent:()=>import('./auth/login/login').then((m)=>m.Login), data: { mode: 'login' } },
-      { path: 'register', loadComponent:()=>import('./auth/register/register').then((m)=>m.Register), data: { title: 'Register' } },
-      { path: 'forgot-password', loadComponent:()=>import('./auth/forgot-password/forgot-password').then((m)=>m.ForgotPassword), data: { title: 'Forgot Password' } },
-      { path: 'reset-password', loadComponent:()=>import('./auth/reset-password/reset-password').then((m)=>m.ResetPassword), data: { title: 'Reset Password' } },
-    ]
-  },
+  // { path:'auth',loadComponent:()=>import('./auth/auth').then((m)=>m.Auth),children:[
+  //     { path:'', redirectTo:'login', pathMatch:'full'},
+  //     { path: 'login', loadComponent:()=>import('./auth/login/login').then((m)=>m.Login), data: { mode: 'login' } },
+  //     { path: 'register', loadComponent:()=>import('./auth/register/register').then((m)=>m.Register), data: { title: 'Register' } },
+  //     { path: 'forgot-password', loadComponent:()=>import('./auth/forgot-password/forgot-password').then((m)=>m.ForgotPassword), data: { title: 'Forgot Password' } },
+  //     { path: 'reset-password', loadComponent:()=>import('./auth/reset-password/reset-password').then((m)=>m.ResetPassword), data: { title: 'Reset Password' } },
+  //   ]
+  // },
   { path: 'pages', loadComponent:()=>import('./utilities/layout/layout').then((m)=>m.Layout) , children: [
       { path: '', pathMatch: "full", redirectTo: 'home' },
       { path: 'home', loadComponent: () => import('./pages/homepage/homepage').then(m => m.Homepage), data: { title: 'LUMORA', intro: 'Engineered for everyday brilliance.', body: 'Discover lighting designed to shape spaces, elevate experiences and bring clarity to every corner.' } },
