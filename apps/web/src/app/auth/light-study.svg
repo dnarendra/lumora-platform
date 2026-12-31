@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#284761"/><stop offset="1" stop-color="#07172f"/></radialGradient>
+ <radialGradient id="glow"><stop stop-color="#fff6bd" stop-opacity=".85"/><stop offset=".25" stop-color="#f1c94e" stop-opacity=".35"/><stop offset="1" stop-color="#f1c94e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#53677b"/><stop offset=".42" stop-color="#172b40"/><stop offset="1" stop-color="#091321"/></linearGradient>
+ <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ffe49b" stop-opacity=".45"/><stop offset="1" stop-color="#ffe49b" stop-opacity="0"/></linearGradient>
+</defs>
+<path fill="url(#bg)" d="M0 0h480v560H0z"/>
+<g fill="none" stroke="#7890a7" stroke-opacity=".15"><circle cx="260" cy="238" r="170"/><circle cx="260" cy="238" r="196"/><circle cx="260" cy="238" r="222"/><path d="M0 238h480M260 0v560"/></g>
+<ellipse cx="260" cy="254" rx="215" ry="150" fill="url(#glow)"/>
+<path d="M260 0v151" stroke="#8798a8" stroke-width="3"/>
+<path d="M237 145q23-14 46 0l56 51q14 12 17 26H164q3-14 17-26z" fill="url(#metal)" stroke="#688096"/>
+<ellipse cx="260" cy="222" rx="96" ry="24" fill="#091321" stroke="#ae9360" stroke-width="3"/>
+<ellipse cx="260" cy="225" rx="78" ry="15" fill="#ffeab0"/>
+<path d="M183 229l-70 165q147 43 294 0l-70-165q-77 25-154 0" fill="url(#beam)"/>
+<g fill="none" stroke="#e9c560" stroke-opacity=".35"><ellipse cx="260" cy="294" rx="105" ry="22"/><ellipse cx="260" cy="333" rx="124" ry="28"/><ellipse cx="260" cy="375" rx="145" ry="35"/></g>
+</svg>'@, [System.Text.UTF8Encoding]::new($false))
+[System.IO.File]::WriteAllText((Join-Path (Get-Location) 'lumora-platform/apps/web/src/app/auth/form.css'), @'
+.form-content { width: 100%; }
+.form-content .kicker { color: #866511; font-size: 11px; font-weight: 750; letter-spacing: 1.8px; text-transform: uppercase; }
+.form-content h1 { color: #0b1f44; font-size: clamp(30px, 3.5vw, 44px); line-height: 1.12; letter-spacing: -1.8px; margin: 12px 0; }
+.form-content .intro { color: #52647c; font-size: 15px; line-height: 1.65; margin: 0 0 26px; }
+.form-content form { display: grid; gap: 18px; }
+.form-content label { display: block; font-size: 14px; font-weight: 650; color: #172b46; margin-bottom: 7px; }
+.form-content input { width: 100%; min-width: 0; border: 1px solid #cbd5e1; border-radius: 10px; padding: 13px 14px; background: white; color: #14243b; font-size: 15px; }
+.form-content input::placeholder { color: #67778b; }
+.form-content input:focus-visible, .form-content button:focus-visible, .form-content a:focus-visible { outline: 3px solid #b88d18; outline-offset: 3px; }
+.form-content .primary { border: 0; border-radius: 999px; background: linear-gradient(135deg,#f1c94e,#d4af37); color: #101827; font-weight: 750; padding: 14px 20px; cursor: pointer; width: 100%; }
+.form-content .primary:hover { background: #f1c94e; }
+.form-content .form-links { margin-top: 20px; font-size: 14px; line-height: 1.6; color: #52647c; }
+.form-content a { color: #76570a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.form-content .field-note { font-size: 12px; color: #52647c; margin: 7px 0 0; }
