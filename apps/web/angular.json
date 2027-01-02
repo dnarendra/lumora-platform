@@ -21,6 +21,11 @@
           },
           "configurations": {
             "development":{
+              "sourceMap": {
+                "scripts": false,
+                "vendor": false,
+                "styles": false
+              },
               "fileReplacements": [{
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.dev.ts"
@@ -29,6 +34,11 @@
             "staging":{
               "optimization":false,
               "outputHashing":"all",
+              "sourceMap": {
+                "scripts": false,
+                "vendor": false,
+                "styles": false
+              },
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -40,6 +50,11 @@
             "production": {
               "optimization": true,
               "outputHashing": "all",
+              "sourceMap": {
+                "scripts": false,
+                "vendor": false,
+                "styles": false
+              },
               "fileReplacements": [{
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.prod.ts"

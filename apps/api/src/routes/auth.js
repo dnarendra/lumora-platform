@@ -162,11 +162,7 @@ authRouter.post('/roles',requireAuth,requireRole('admin'),async (_req,res,next)=
       res.status(201).json({message:"Role create successfully.",item:result})
   } catch(e) { next(e); }
 });
-authRouter.post(
-  "/permissions",
-    requireAuth,
-    requireRole("admin"),
-  async (_req, res, next) => {
+authRouter.post( "/permissions", requireAuth,  requireRole("admin"), async (_req, res, next) => {
     try {
       const data = permissionSchema.parse(_req.body);
       const role = await Permission.findOne({ name: data.name });
@@ -177,8 +173,7 @@ authRouter.post(
         name: data.name,
         description: data.description ?? "",
       });
-      res.status(201)
-        .json({ message: "Permission create successfully.", item: result });
+      res.status(201) .json({ message: "Permission create successfully.", item: result });
     } catch (e) {
       next(e);
     }

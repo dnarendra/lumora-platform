@@ -1,13 +1,14 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import { xss } from 'express-xss-sanitizer';
-import { helmetMiddleware, corsMiddleware, setHeaders,apiLimiter } from './middleware/security.js';
+import { helmetMiddleware, corsMiddleware, setHeaders, apiLimiter } from './middleware/security.js';
 import { authRouter } from './routes/auth.js';
 import { productsRouter } from './routes/products.js';
 import { enquiriesRouter } from './routes/enquiries.js';
 import { applicationsRouter, categoriesRouter, colorTemperatureRouter, wattageRouter } from "./routes/categories.js";
 import { isProduction } from './config/env.js';
 import { uploadRouter } from './routes/upload.js';
+import { llmRouter } from './routes/llm.js';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -32,13 +33,15 @@ apiRouter.use('/categories', categoriesRouter);
 apiRouter.use('/wattage', wattageRouter);
 apiRouter.use('/colorTemperature', colorTemperatureRouter);
 apiRouter.use('/applications', applicationsRouter);
-apiRouter.use('/upload',uploadRouter)
-app.use('/api', apiRouter);
-// app.use('/v1', apiRouter);
-// app.use(apiRouter);
+apiRouter.use('/upload', uploadRouter);
+apiRouter.use('/', llmRouter);
 
-app.get('/',(req,res,next)=>{
-  res.status(200).json({message:"Connection is established"});
+//app.use('/api', apiRouter);
+// app.use('/v1', apiRouter);
+app.use(apiRouter);
+
+app.get('/', (req, res, next) => {
+  res.status(200).json({ message: "Connection is established" });
 });
 app.use(setHeaders);
 
