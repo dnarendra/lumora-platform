@@ -20,10 +20,14 @@
     "express": "^5.1.0",
     "express-mongo-sanitize": "^2.2.0",
     "express-rate-limit": "^8.1.0",
-    "express-xss-sanitizer": "^2.0.2",
+    "express-xss-sanitizer": "^1.1.1",
     "helmet": "^8.1.0",
     "jose": "^6.1.0",
-    "mongoose": "^8.19.0",
+    "mongoose": "^9.14.2",
+    "openai": "^7.83.0",
     "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
   }
 }

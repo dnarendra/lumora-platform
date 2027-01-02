@@ -10,7 +10,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
   `
 })
 export class InfoPage {
-  private route = inject(ActivatedRoute);
+  private readonly route = inject(ActivatedRoute);
   title = this.route.snapshot.data['title'] as string;
   intro = this.route.snapshot.data['intro'] as string;
   body = this.route.snapshot.data['body'] as string;

@@ -1,0 +1,3 @@
+.password-field { position: relative; }
+.password-field input { padding-right: 66px; }
+.password-field button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: #76570a; font-size: 13px; font-weight: 700; cursor: pointer; padding: 6px; }

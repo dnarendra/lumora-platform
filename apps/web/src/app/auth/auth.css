@@ -1,0 +1,90 @@
+:host { display: block; }
+.auth-shell { min-height: 100dvh; display: flex; flex-direction: column; background: #f5f7fa; color: #14243b; }
+.auth-strip { background: #06162d; color: #eaf0f8; text-align: center; padding: 10px 16px; font-size: 12px; }
+.auth-strip strong { color: #f1c94e; }
+.auth-header { background: #0b1f44; color: white; padding: 18px max(5%, calc((100% - 1200px)/2)); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.wordmark { display: inline-flex; flex-direction: column; }
+.wordmark span { font-size: 35px; line-height: .95; letter-spacing: 5px; font-weight: 500; }
+.wordmark b { color: #f1c94e; font-weight: inherit; }
+.wordmark small { font-size: 8px; letter-spacing: 2px; margin-top: 8px; color: #dce4ef; }
+.home-link { font-size: 14px; font-weight: 650; color: #e4ebf5; padding: 10px 0; }
+.home-link:hover { color: #f1c94e; }
+.auth-main { flex: 1; display: grid; place-items: center; padding: 48px 20px; }
+.auth-frame { width: min(100%, 1020px); display: grid; grid-template-columns: 1fr .92fr; background: white; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden; box-shadow: 0 18px 50px #05163019; }
+.auth-form { padding: clamp(28px, 4.5vw, 62px); display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.light-panel { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 480px; padding: 32px; color: white; background: #07172f url('./light-study.svg') center center / cover no-repeat; isolation: isolate; }
+.light-panel::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #06152bea 0%, transparent 48%); }
+.panel-top { color: #f1c94e; font-size: 11px; font-weight: 750; letter-spacing: 1.8px; }
+.panel-top span { font-size: 18px; }
+.panel-bottom h2 { font-size: clamp(24px, 2.8vw, 38px); letter-spacing: -1.4px; line-height: 1.12; margin: 14px 0 10px; }
+.panel-bottom p { font-size: 14px; line-height: 1.6; color: #d3ddeb; margin: 0; }
+.panel-rule { display: block; height: 3px; width: 42px; background: #f1c94e; }
+.auth-footer { background: #06162d; color: #b7c4d5; display: flex; justify-content: space-between; gap: 12px; padding: 20px 5%; font-size: 12px; }
+a:focus-visible { outline: 3px solid #d4af37; outline-offset: 4px; }
+
+/* Account entry and recovery panels cycle through the local lighting collection. */
+.auth-frame.slideshow-view .light-panel {
+  overflow: hidden;
+  background: linear-gradient(0deg, #06152bf2, #06152b18 65%, #06152b66),
+    url('../../assets/images/hero-home.webp') center / cover no-repeat #07172f;
+}
+.auth-frame.slideshow-view {
+  width: min(100%, 920px);
+  --form-title-size: clamp(28px, 3.2vw, 38px);
+  --form-text-size: 14px;
+  --form-control-padding: 11px 13px;
+  --form-gap: 15px;
+}
+.slideshow-view .auth-form { padding: clamp(24px, 3.8vw, 48px); }
+.slideshow-view .light-panel { min-height: 440px; }
+.auth-frame.slideshow-view .light-panel::before,
+.auth-frame.slideshow-view .light-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+.auth-frame.slideshow-view .light-panel::before {
+  background-image: linear-gradient(0deg, #06152bf2, #06152b18 65%, #06152b66), url('../../assets/images/decorative.webp');
+  animation: lighting-slide-two 15s infinite ease-in-out;
+}
+.auth-frame.slideshow-view .light-panel::after {
+  background-image: linear-gradient(0deg, #06152bf2, #06152b18 65%, #06152b66), url('../../assets/images/panel.webp');
+  animation: lighting-slide-three 15s infinite ease-in-out;
+}
+@keyframes lighting-slide-two {
+  0%, 20%, 60%, 100% { opacity: 0; }
+  28%, 52% { opacity: 1; }
+}
+@keyframes lighting-slide-three {
+  0%, 52%, 96%, 100% { opacity: 0; }
+  60%, 88% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-frame.slideshow-view .light-panel::before,
+  .auth-frame.slideshow-view .light-panel::after { animation: none; }
+}
+@media (max-width: 720px) {
+  .slideshow-view .light-panel { min-height: 180px; }
+  .slideshow-view .auth-form { padding: 24px; }
+}
+@media (max-width: 720px) {
+  .auth-frame { grid-template-columns: 1fr; max-width: 490px; }
+  .auth-main { padding: 24px 16px; }
+  .light-panel { min-height: 180px; padding: 22px; background-position: center 44%; }
+  .panel-bottom h2 { font-size: 24px; margin: 8px 0 4px; }
+  .panel-bottom p { font-size: 12px; }
+  .panel-rule { display: none; }
+}
+@media (max-width: 420px) {
+  .auth-header { padding: 16px; }
+  .wordmark span { font-size: 26px; }
+  .wordmark small { font-size: 6px; letter-spacing: 1px; }
+  .home-link { font-size: 12px; }
+  .auth-footer { flex-wrap: wrap; }
+}
